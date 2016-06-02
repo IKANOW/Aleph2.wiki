@@ -177,11 +177,11 @@ For example:
    "enabled": true,
    "raw": {
       "grouping_time_period": "yearly",
-      "exists_age_max": "5 years"
+      "exist_age_max": "5 years"
    },
    "json": {
       "grouping_time_period": "monthly",
-      "exists_age_max": "1 year",
+      "exist_age_max": "1 year",
       "codec": "gz"
    },
    "processed": {
