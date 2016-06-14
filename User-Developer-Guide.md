@@ -45,4 +45,12 @@ Debugging Javascript - Aleph2 has built in support for passing log messages from
 - _a2.log_info("my message here");
 - //etc, etc
 
+Debugging Java - The currently configured ILoggingService is available in the context object passed to your processing code (e.g. in an IEnrichmentBatchModule you get the IEnrichmentModuleContext during onStageInitialize).  You can hold onto this object and use the logger as needed, these log messages will show up in elasticsearch with everything else by default.  Note: the logger uses something called a BasicMessageBean to describe the expected fields to send to the logger.  Anything put in the BasicMessageBean.details map is searchable in kibana (as it gets its own field in es).
+
 #3. Deployment/Maintenance
+
+Deploying your own custom processing modules - To deploy your own code (say a custom IEnrichmentBatchModule to run in a BatchEnrichmentPipeline) there is an existing path in Infinite to handle this.  First just jar up your file and dependencies.  You can upload the file to the http://yourserver:port/manager/fileUploader.jsp with the title /app/aleph2/library/<myname>.jar, the description can be the full path to your entrypoint.  Share it with a community that your users can see (Infinite System if you want everyone to see it).  This causes your jar file to be picked up by aleph2 and registered as a shared library, it will dump it in HDFS at /app/aleph2/library/myname.jar.  It can now be referenced in any bucket config using that full path (/app/aleph2/library/myname.jar).
+
+Deploying custom services - If you have implemented a custom service (such as a new DB to use for one of the DataSchema types) you can deploy a jar to the /opt/aleph2-home/lib/ directory, modify the properties file (/opt/aleph2-home/etc/v1_sync_service.properties) to point to your services full path rather than the currently configured one.  Restart aleph2 (service aleph2-ikanow restart) and it should be immediately picked up.  View the log file to double check for any errors starting your service.
+
+Updating existing code - To update to new versions (say the latest build) you can replace the jars in /opt/aleph2-home/lib folder and restart aleph2 (service aleph2-ikanow restart).  This file should build the project in the correct order: https://github.com/IKANOW/Aleph2/blob/master/aleph2_uber/build_aleph2.sh (TODO validate this against what our RPMs were doing).
