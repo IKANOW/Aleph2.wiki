@@ -12,19 +12,39 @@ Sources can be though of to be in 2 similar camps:
 - Harvesting -> Bringing data into the system from external sources (files, web services, etc)
 - Analytics -> Manipulating data (enrichment, cleaning, validation, deduplication, etc)
 
-These 2 camps are blurry as we allow you to run whatever code you want in either step so you could user a harvester to generate generic data that you make up in code rather than pull in external code or you could use an analytics engine to pull in external code, but for clarity we break them into these 2 camps although both work by letting you run generic code.
+These 2 camps are blurry as we allow you to run whatever code you want in either step so you could user a harvester to generate generic data that you make up in code rather than pull in external code or you could use an analytics engine to pull in external code, but for clarity we break them into these 2 camps although both work by letting you run arbitrary code.
 
-### Harvester -> Processing -> ExternalOutput -> DB
+### Harvesters
+* Logstash - https://github.com/IKANOW/Aleph2-examples/wiki/LogstashHarvestTechnology:-Logstash-Harvest-Component
+* Flume - https://github.com/IKANOW/Aleph2-examples/wiki/FlumeHarvestTechnology:-Flume-Harvest-Component
+* Script - https://github.com/IKANOW/Aleph2-examples/wiki/ScriptHarvestTechnology:-Script-Harvest-Component
+* Custom Harvester - implement https://github.com/IKANOW/Aleph2/blob/master/aleph2_data_model/src/com/ikanow/aleph2/data_model/interfaces/data_import/IHarvestTechnologyModule.java and follow directions at bottom to deploy custom code, see https://github.com/IKANOW/Aleph2-examples for examples on how to implement
 
-TODO
+### Processing
 
-### Processing -> ExternalOutput -> DB
+Batch Enrichment
 
-TODO
+* Javascript - https://github.com/IKANOW/Aleph2-examples/wiki/JsScriptEngineService:-Javascript-Prototyping-Engine
+* Custom - implement https://github.com/IKANOW/Aleph2/blob/master/aleph2_data_model/src/com/ikanow/aleph2/data_model/interfaces/data_import/IEnrichmentBatchModule.java and follow directions at bottom to deploy custom code, see https://github.com/IKANOW/Aleph2-examples/blob/master/aleph2_enrichment_utils/src/main/java/com/ikanow/aleph2/enrichment/utils/services/JsScriptEngineService.java for an example of how to implement
 
 ### Deduplication
 
-TODO
+https://github.com/IKANOW/Aleph2/wiki/Deduplication-service
+
+### Data Services (aka output options)
+
+https://github.com/IKANOW/Aleph2/wiki/Service-schema:-generic-settings
+
+https://github.com/IKANOW/Aleph2/wiki/Service-schema:-technology-overrides#search_index_service
+
+Basic Info:
+
+* Search Index = Elasticsearch, for searchable fields (aka tokenized) can override mapping
+* Columnar Schema = Elasticsearch, for efficient column aggregations
+* Temporal Schema = Elasticsearch, for adding temporal elements (dates, timeout data)
+* Document Schema = N/A, Handles deduplication automatically (overwrite/merge/etc) - can be implemented in a processing block to handle custom deduplication (via Java/JS)
+* Storage Schema = HDFS, can store json at 3 stages of lifecycle (raw = from harvester, json = raw converted to json, processed = after enrichment)
+* Data Warehouse = N/A, no implementations yet (Hbase exists), but can store data and allow sql like operations.
 
 #2. Debugging/Logging
 
