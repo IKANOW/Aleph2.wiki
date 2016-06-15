@@ -7,12 +7,31 @@ This guide is to aid a developer into some of the basic usable features of the s
 
 # 1. Basic Bucket (source) Creation/Options
 This section will describe some of the basic source creation tasks and options:
-Sources can be though of to be in 2 similar camps:
+Sources can be thought of being in 1 of 2 similar camps:
 
 - Harvesting -> Bringing data into the system from external sources (files, web services, etc)
 - Analytics -> Manipulating data (enrichment, cleaning, validation, deduplication, etc)
 
-These 2 camps are blurry as we allow you to run whatever code you want in either step so you could user a harvester to generate generic data that you make up in code rather than pull in external code or you could use an analytics engine to pull in external code, but for clarity we break them into these 2 camps although both work by letting you run arbitrary code.
+These 2 camps are blurry as we allow you to run whatever code you want in either step so you could user a harvester to generate generic data that you make up in code rather than pull in external code or you could use an analytics engine to pull in external data, but for clarity we break them into these 2 camps although both work by letting you run arbitrary code.
+
+When going about creating a new bucket to manipulate data, you can follow this basic flow to determine what elements to pull into your source (this is loosely based around what is available in the cardUI: https://github.com/Alex-Ikanow/aleph2_bucket_builder)
+
+### Input Data
+- If data is coming from an external source (file/web/etc) I should use one of the harvesters
+- Otherwise data is already in the system, I should use one of the analytics engines
+- If internal data is being passed to me via externalEmit, I should set my input to batch
+- If internal data is in another source, I should use one of the data_services to query that data (aka search_index_service)
+
+### Processing/Deduplication
+
+- If I want to do simple transformations, I can just use a JS enrichment engine to handle that
+- Otherwise I can use custom Java code to do more complex operations or things that need more heavily tested
+
+### Output Data
+
+- If I want data to go to another bucket, I should use externalEmit in my processing block (or add one to emit)
+- The data schemas I turn on will determine where and how my data is stored for this bucket
+
 
 ### Harvesters
 * Logstash - https://github.com/IKANOW/Aleph2-examples/wiki/LogstashHarvestTechnology:-Logstash-Harvest-Component
